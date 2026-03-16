@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import pb from "../lib/pocketbase";
 import { useAuth } from "../context/AuthContext";
 import type { Saalverlegung } from "../hooks/useSaalverlegungen";
+import Kommentare from "../components/Kommentare";
 
 const STATUS_STYLES: Record<string, string> = {
   aktiv: "border-green-200 bg-green-50 text-green-700",
@@ -104,7 +105,7 @@ export default function SaalverlegungDetailPage() {
           ← Zurück zur Übersicht
         </Link>
 
-        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+        <div className="rounded-lg border border-gray-200 bg-white p-6 shadow-sm mb-6">
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
               <h2 className="text-xl font-semibold text-[#1e3a5f]">{verlegung.gericht_name}</h2>
@@ -176,6 +177,8 @@ export default function SaalverlegungDetailPage() {
             </div>
           )}
         </div>
+        
+        {id && <Kommentare saalverlegungId={id} autorId={verlegung.autor} />}
       </main>
       <Footer />
     </div>

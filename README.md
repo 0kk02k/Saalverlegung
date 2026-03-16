@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Saalverlegung Berlin
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Eine Webanwendung für Rechtsanwälte, Gerichtsangehörige und andere Beteiligte zur zentralen Mitteilung und Übersicht von kurzfristigen Saalverlegungen bei Verhandlungen an Berliner Gerichten.
 
-Currently, two official plugins are available:
+## ✨ Funktionen
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Authentifizierung:** Sichere Anmeldung und Registrierung.
+- **Saalverlegungen melden:** Eintragen von alten und neuen Sälen, Aktenzeichen, Datum/Uhrzeit und Begründung.
+- **Übersicht & Filterung:** Übersichtliche Darstellung aller Einträge, filterbar nach Gericht, Status, Datum und Volltext.
+- **Echtzeit-Updates:** Live-Aktualisierung (Realtime SSE) der Einträge bei Änderungen durch andere Nutzer.
+- **Kalender-Ansicht:** Visueller Kalender zur schnellen Navigation zu Verhandlungstagen.
+- **Reputationssystem:** Gegenseitiges Bewerten von Nutzern zur Steigerung der Vertrauenswürdigkeit (Neu, Verifiziert, Vertrauenswürdig).
+- **Kommentarfunktion:** Andere Nutzer können zu einer gemeldeten Saalverlegung Kommentare hinterlassen.
 
-## React Compiler
+## 🛠 Tech-Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router
+- **Backend:** PocketBase (lokal, SQLite) mit integrierter Authentifizierung und Realtime API (SSE).
 
-## Expanding the ESLint configuration
+## 🚀 Lokale Entwicklung
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Voraussetzungen
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- Node.js (v18+)
+- npm
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation & Start
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. **Repository klonen:**
+   ```bash
+   git clone https://github.com/0kk02k/Saalverlegung.git
+   cd Saalverlegung
+   ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Abhängigkeiten installieren:**
+   ```bash
+   npm install
+   ```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **PocketBase Server starten:**
+   (In einem separaten Terminal im Projekt-Root ausführen)
+   ```bash
+   ./pocketbase/pocketbase serve
+   ```
+   *Die Admin-UI ist unter `http://localhost:8090/_/` erreichbar.*
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+4. **Frontend-Entwicklungsserver starten:**
+   ```bash
+   npm run dev
+   ```
+   *Die Webapp ist unter `http://localhost:5173` erreichbar.*
+
+## 📝 Lizenz
+
+Dieses Projekt ist für den internen/privaten Gebrauch konzipiert. Alle Rechte vorbehalten.
