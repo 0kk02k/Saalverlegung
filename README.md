@@ -1,55 +1,68 @@
-# Saalverlegung Berlin
+# 🏛️ Saalverlegung Berlin
 
-Eine Webanwendung für Rechtsanwälte, Gerichtsangehörige und andere Beteiligte zur zentralen Mitteilung und Übersicht von kurzfristigen Saalverlegungen bei Verhandlungen an Berliner Gerichten.
+**Saalverlegung Berlin** is a real-time collaborative platform for lawyers, court officials, and legal professionals to track and report short-term courtroom relocations across Berlin's judicial system. It bridges the information gap caused by spontaneous scheduling changes in courtrooms.
 
-## ✨ Funktionen
+---
 
-- **Authentifizierung:** Sichere Anmeldung und Registrierung.
-- **Saalverlegungen melden:** Eintragen von alten und neuen Sälen, Aktenzeichen, Datum/Uhrzeit und Begründung.
-- **Übersicht & Filterung:** Übersichtliche Darstellung aller Einträge, filterbar nach Gericht, Status, Datum und Volltext.
-- **Echtzeit-Updates:** Live-Aktualisierung (Realtime SSE) der Einträge bei Änderungen durch andere Nutzer.
-- **Kalender-Ansicht:** Visueller Kalender zur schnellen Navigation zu Verhandlungstagen.
-- **Reputationssystem:** Gegenseitiges Bewerten von Nutzern zur Steigerung der Vertrauenswürdigkeit (Neu, Verifiziert, Vertrauenswürdig).
-- **Kommentarfunktion:** Andere Nutzer können zu einer gemeldeten Saalverlegung Kommentare hinterlassen.
+## ✨ Features
 
-## 🛠 Tech-Stack
+- **Real-Time Updates**: Instant synchronization of relocation reports using PocketBase SSE (Server-Sent Events).
+- **Comprehensive Reporting**: Log old/new courtrooms, case numbers, dates, times, and specific reasons for changes.
+- **Advanced Filtering**: Quickly find relevant cases by court house, status, date, or full-text search.
+- **Calendar Navigation**: Intuitive calendar view for fast navigation to specific trial days.
+- **Reputation System**: Peer-to-peer verification (New, Verified, Trustworthy) to ensure the reliability of reported data.
+- **Community Interaction**: Integrated commenting system for additional context on specific relocations.
+- **Secure Authentication**: Built-in user management and profile security.
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4, React Router
-- **Backend:** PocketBase (lokal, SQLite) mit integrierter Authentifizierung und Realtime API (SSE).
+---
 
-## 🚀 Lokale Entwicklung
+## 🛠️ Tech Stack
 
-### Voraussetzungen
+- **Frontend**: [React 19](https://react.dev/), TypeScript, [Vite](https://vitejs.dev/), [Tailwind CSS 4](https://tailwindcss.com/)
+- **Backend**: [PocketBase](https://pocketbase.io/) (Go-based backend with SQLite)
+- **Deployment**: Configured for Netlify and local hosting.
 
-- Node.js (v18+)
-- npm
+---
 
-### Installation & Start
+## 🚀 Getting Started
 
-1. **Repository klonen:**
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) (v18+)
+- [PocketBase executable](https://pocketbase.io/docs/) for your OS (included in `/pocketbase`)
+
+### Installation & Development
+
+1. **Clone the repository**
    ```bash
    git clone https://github.com/0kk02k/Saalverlegung.git
    cd Saalverlegung
    ```
 
-2. **Abhängigkeiten installieren:**
+2. **Install dependencies**
    ```bash
    npm install
    ```
 
-3. **PocketBase Server starten:**
-   (In einem separaten Terminal im Projekt-Root ausführen)
+3. **Start PocketBase Server**
+   Run this in a separate terminal:
    ```bash
    ./pocketbase/pocketbase serve
    ```
-   *Die Admin-UI ist unter `http://localhost:8090/_/` erreichbar.*
+   *Admin UI available at `http://localhost:8090/_/`*
 
-4. **Frontend-Entwicklungsserver starten:**
+4. **Start Frontend Server**
    ```bash
    npm run dev
    ```
-   *Die Webapp ist unter `http://localhost:5173` erreichbar.*
+   *Web app available at `http://localhost:5173`*
 
-## 📝 Lizenz
+---
 
-Dieses Projekt ist für den internen/privaten Gebrauch konzipiert. Alle Rechte vorbehalten.
+## 🛡️ License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+*Ensuring judicial transparency through community collaboration.*
